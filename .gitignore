@@ -12,6 +12,9 @@ dist/
 .env.*
 !.env.example
 
+# Root debug APK source (versioned copy is served from public/downloads/)
+/app-debug.apk
+
 # Logs & OS files
 *.log
 npm-debug.log*

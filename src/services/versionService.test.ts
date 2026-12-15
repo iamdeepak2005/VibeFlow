@@ -7,6 +7,7 @@ import {
   parseInstalledQueryFromSearch,
 } from './versionService';
 import type { AppVersionManifest } from '../types/version';
+import liveManifestJson from '../../public/app-version.json';
 
 const UNPUBLISHED_MANIFEST: AppVersionManifest = {
   appName: 'VIBE FLOW',
@@ -122,5 +123,21 @@ describe('versionService', () => {
       source: undefined,
     });
     expect(parseInstalledQueryFromSearch('')).toBeNull();
+  });
+
+  it('validates live public/app-version.json Phase 1 baseline release', () => {
+    const live = liveManifestJson as AppVersionManifest;
+    expect(isManifestPublished(live)).toBe(true);
+    expect(live.packageName).toBe('com.vibeflow.music');
+    expect(live.deepLinkScheme).toBe('vibeflow');
+    expect(live.latestVersion).toBe('1.0.0');
+    expect(live.versionCode).toBe(1);
+    expect(live.apkUrl).toBe('/downloads/vibe-flow-v1.0.0.apk');
+    expect(live.apkSizeBytes).toBe(26084244);
+    expect(live.sha256).toBe('b3e1ad01a3692b01840241ca146f5a72f32eb0afb89803c543ddc461da76eb05');
+    expect(compareVersions(live, { installedVersion: '1.0.0', versionCode: 1 }).status).toBe(
+      'up_to_date'
+    );
+    expect(getSortedReleases(live)).toHaveLength(1);
   });
 });

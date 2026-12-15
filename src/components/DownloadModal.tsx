@@ -13,17 +13,27 @@ import {
   X,
 } from 'lucide-react';
 import type { AppVersionManifest } from '../types/version';
-import { formatDisplayValue, isManifestPublished } from '../services/versionService';
+import {
+  formatDisplayValue,
+  isManifestPublished,
+  triggerApkFileDownload,
+} from '../services/versionService';
 
 interface DownloadModalProps {
   open: boolean;
   onClose: () => void;
   manifest: AppVersionManifest | null;
+  autoStarted?: boolean;
 }
 
-export const DownloadModal: React.FC<DownloadModalProps> = ({ open, onClose, manifest }) => {
+export const DownloadModal: React.FC<DownloadModalProps> = ({
+  open,
+  onClose,
+  manifest,
+  autoStarted = false,
+}) => {
   const [copiedHash, setCopiedHash] = useState(false);
-  const [downloadTriggered, setDownloadTriggered] = useState(false);
+  const [downloadTriggered, setDownloadTriggered] = useState(autoStarted);
 
   const published = isManifestPublished(manifest);
 
@@ -33,22 +43,23 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ open, onClose, man
       setCopiedHash(false);
       return;
     }
+    setDownloadTriggered(autoStarted);
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [open, onClose]);
+  }, [open, autoStarted, onClose]);
 
   const handleTriggerApkDownload = () => {
     if (!manifest || !published || !manifest.apkUrl) return;
-    const link = document.createElement('a');
-    link.href = manifest.apkUrl;
-    link.download = manifest.apkFileName || `vibe-flow-v${manifest.latestVersion}.apk`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setDownloadTriggered(true);
+    const started = triggerApkFileDownload(
+      manifest.apkUrl,
+      manifest.apkFileName || `vibe-flow-v${manifest.latestVersion}.apk`
+    );
+    if (started) {
+      setDownloadTriggered(true);
+    }
   };
 
   const handleCopySha = async () => {

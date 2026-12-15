@@ -18,6 +18,7 @@ import {
   isManifestPublished,
   isPlaceholderValue,
   parseInstalledQueryFromSearch,
+  triggerApkFileDownload,
 } from '../services/versionService';
 import { APP_CONFIG } from '../config/appConfig';
 
@@ -82,18 +83,15 @@ export const VersionHistoryPage: React.FC<VersionHistoryPageProps> = ({
 
   const handleReleaseDownload = (release: ReleaseEntry) => {
     setDownloadError(null);
-    if (!release.apkUrl || isPlaceholderValue(release.apkUrl)) {
+    const started = triggerApkFileDownload(
+      release.apkUrl,
+      release.apkFileName || `vibe-flow-v${release.version}.apk`
+    );
+    if (!started) {
       setDownloadError(
         `APK URL for v${release.version} is not configured yet. Verify /app-version.json.`
       );
-      return;
     }
-    const link = document.createElement('a');
-    link.href = release.apkUrl;
-    link.download = release.apkFileName || `vibe-flow-v${release.version}.apk`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
   };
 
   return (

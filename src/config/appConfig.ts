@@ -28,10 +28,10 @@ export const APP_CONFIG = {
   publisherName: 'VIBE FLOW',
   /** Update once your custom domain is purchased (used for QR codes, canonical links & docs) */
   productionDomain: 'https://REPLACE_WITH_YOUR_DOMAIN',
-  /** Update after inspecting the Android Gradle configuration (applicationId) */
-  androidPackageId: 'REPLACE_WITH_ACTUAL_ANDROID_PACKAGE_ID',
-  /** Update after inspecting AndroidManifest.xml intent filters */
-  deepLinkScheme: 'REPLACE_WITH_ACTUAL_DEEP_LINK_SCHEME',
+  /** Android Gradle configuration (Phase 1 baseline) */
+  androidPackageId: 'com.vibeflow.music',
+  /** AndroidManifest.xml deep-link scheme */
+  deepLinkScheme: 'vibeflow',
   /** Update with your official support mailbox before launch */
   supportEmail: 'support@REPLACE_WITH_YOUR_DOMAIN',
   legalEffectiveDate: 'PENDING_EFFECTIVE_DATE',

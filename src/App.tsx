@@ -10,13 +10,28 @@ import { LegalPage } from './pages/LegalPage';
 import { useVersionManifest } from './hooks/useVersionManifest';
 import {
   compareVersions,
+  isManifestPublished,
   parseInstalledQueryFromSearch,
+  triggerApkFileDownload,
 } from './services/versionService';
 
 const AppShell: React.FC = () => {
   const { manifest, releases, loading, error, refresh } = useVersionManifest();
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+  const [downloadAutoStarted, setDownloadAutoStarted] = useState(false);
   const location = useLocation();
+
+  const handleDownloadClick = () => {
+    const started =
+      manifest && isManifestPublished(manifest)
+        ? triggerApkFileDownload(
+            manifest.apkUrl,
+            manifest.apkFileName || `vibe-flow-v${manifest.latestVersion}.apk`
+          )
+        : false;
+    setDownloadAutoStarted(started);
+    setDownloadModalOpen(true);
+  };
 
   const deepLinkQuery = useMemo(
     () => parseInstalledQueryFromSearch(location.search),
@@ -30,7 +45,7 @@ const AppShell: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#030406] text-white">
-      <Navbar onDownloadClick={() => setDownloadModalOpen(true)} />
+      <Navbar onDownloadClick={handleDownloadClick} />
 
       <div className="flex-1">
         <Routes>
@@ -42,7 +57,7 @@ const AppShell: React.FC = () => {
                 loading={loading}
                 error={error}
                 comparisonResult={deepLinkComparison}
-                onDownloadClick={() => setDownloadModalOpen(true)}
+                onDownloadClick={handleDownloadClick}
                 onRefreshManifest={refresh}
               />
             }
@@ -86,8 +101,12 @@ const AppShell: React.FC = () => {
 
       <DownloadModal
         open={downloadModalOpen}
-        onClose={() => setDownloadModalOpen(false)}
+        onClose={() => {
+          setDownloadModalOpen(false);
+          setDownloadAutoStarted(false);
+        }}
         manifest={manifest}
+        autoStarted={downloadAutoStarted}
       />
     </div>
   );

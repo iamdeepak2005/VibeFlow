@@ -232,3 +232,19 @@ export function formatDisplayValue(value: string | undefined, fallback: string):
   if (!value || isPlaceholderValue(value)) return fallback;
   return value;
 }
+
+/** Triggers a direct browser download for a published APK URL. */
+export function triggerApkFileDownload(url: string, fileName?: string): boolean {
+  if (!url || isPlaceholderValue(url) || typeof document === 'undefined') {
+    return false;
+  }
+  const link = document.createElement('a');
+  link.href = url;
+  if (fileName) {
+    link.download = fileName;
+  }
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  return true;
+}

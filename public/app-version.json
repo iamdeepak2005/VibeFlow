@@ -1,22 +1,22 @@
 {
   "appName": "VIBE FLOW",
-  "packageName": "REPLACE_WITH_ACTUAL_ANDROID_PACKAGE_ID",
-  "deepLinkScheme": "REPLACE_WITH_ACTUAL_DEEP_LINK_SCHEME",
-  "releaseStatus": "awaiting_first_release",
-  "latestVersion": "0.0.0-pending",
-  "versionCode": 0,
-  "minimumSupportedVersion": "REPLACE_WITH_MIN_SUPPORTED_VERSION",
-  "minimumAndroidVersion": "REPLACE_WITH_MIN_SDK_VERSION",
-  "releaseDate": "PENDING_RELEASE_DATE",
-  "apkUrl": "",
+  "packageName": "com.vibeflow.music",
+  "deepLinkScheme": "vibeflow",
+  "releaseStatus": "published",
+  "latestVersion": "1.0.0",
+  "versionCode": 1,
+  "minimumSupportedVersion": "1.0.0",
+  "minimumAndroidVersion": "Android 8.0+ (API 26)",
+  "releaseDate": "2026-12-15",
+  "apkUrl": "/downloads/vibe-flow-v1.0.0.apk",
   "apkFileName": "vibe-flow-v1.0.0.apk",
-  "apkSize": "Pending APK build",
-  "apkSizeBytes": 0,
-  "sha256": "REPLACE_WITH_ACTUAL_SHA256_CHECKSUM",
+  "apkSize": "24.88 MB",
+  "apkSizeBytes": 26084244,
+  "sha256": "b3e1ad01a3692b01840241ca146f5a72f32eb0afb89803c543ddc461da76eb05",
   "mandatoryUpdate": false,
   "releaseNotes": [
-    "Manifest template awaiting the first verified signed VIBE FLOW Android APK.",
-    "Update packageName, minimumAndroidVersion, latestVersion, versionCode, releaseDate, apkUrl, apkSize, and sha256 before publishing."
+    "Phase 1 initial baseline build (v1.0.0, versionCode 1).",
+    "Supports Android 8.0+ (minSdk 26) with vibeflow:// deep-link integration."
   ],
   "previousVersions": []
 }
