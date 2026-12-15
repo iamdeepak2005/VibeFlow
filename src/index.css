@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #030406;
+  --color-surface: #0b0d11;
+  --color-surface-elevated: #12161d;
+  --color-accent-green: #4ade80;
+  --color-accent-green-hover: #3ecf6e;
+  --color-accent-teal: #5eead4;
+}
+
+@layer base {
+  html {
+    background-color: #030406;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #030406;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.028);
+    opacity: 0.55;
+  }
+}
+
+@keyframes subtle-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-ring-slow {
+  animation: ring-pulse 9s ease-in-out infinite;
+}
+
+.animate-ring-slower {
+  animation: ring-pulse 13s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ring-slow,
+  .animate-ring-slower {
+    animation: none !important;
+  }
+}
+
+/* Custom ultra-minimal dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030406;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e232c;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #303744;
+}
