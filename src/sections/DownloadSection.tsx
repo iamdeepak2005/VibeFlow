@@ -50,7 +50,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
       return `${window.location.origin}/#download`;
     }
     return isPlaceholderValue(APP_CONFIG.productionDomain)
-      ? 'https://vibeflow.app/#download'
+      ? 'https://vibeeflow.netlify.app/#download'
       : `${APP_CONFIG.productionDomain}/#download`;
   }, []);
 

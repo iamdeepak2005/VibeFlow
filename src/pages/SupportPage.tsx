@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: 'Does VIBE FLOW support Spotify import and synchronized lyrics?',
-    a: 'Those capabilities are part of the planned feature roadmap (including LRCLIB lyrics integration and Spotify library import). Availability in your build depends on what is currently shipped in the signed APK release notes.',
+    a: 'Yes. Starting in v1.1.0, VIBE FLOW supports native playlist import across 9 platforms (including private Spotify & Apple Music Web Sign-In) and automatic LRCLIB lyrics supporting Enhanced word-level LRC, line-synced timestamps, and plain lyrics fallback.',
   },
 ];
 

@@ -26,8 +26,8 @@ export const APP_CONFIG = {
   brandName: 'VIBE FLOW',
   tagline: 'Experience music without boundaries.',
   publisherName: 'VIBE FLOW',
-  /** Update once your custom domain is purchased (used for QR codes, canonical links & docs) */
-  productionDomain: 'https://REPLACE_WITH_YOUR_DOMAIN',
+  /** Live Netlify site domain used by AppUpdateManager & SEO metadata */
+  productionDomain: 'https://vibeeflow.netlify.app',
   /** Android Gradle configuration (Phase 1 baseline) */
   androidPackageId: 'com.vibeflow.music',
   /** AndroidManifest.xml deep-link scheme */
@@ -48,82 +48,79 @@ export const APP_CONFIG = {
 } as const;
 
 /**
- * Feature Showcase Data
- *
- * IMPORTANT:
- * Because the mobile application repository is outside this workspace,
- * every feature below defaults to `intended_pending_audit` until you inspect
- * the actual Android source code and flip `verificationStatus` to `'verified'`.
+ * Feature Showcase Data — verified against VIBE FLOW Android v1.1.0 source files.
  */
 export const APP_FEATURES: AppFeatureItem[] = [
   {
     id: 'music-playback',
-    eyebrow: '01 · Playback Engine',
+    eyebrow: '01 · Playback & Display',
     title: 'Music Playback',
-    headline: 'PURE AUDIO. ZERO DISTRACTIONS.',
+    headline: 'PURE AUDIO. 120 HZ FLUIDITY.',
     description:
-      'Designed around immersive dark player surfaces, responsive artwork framing, seamless scrubbing, and uninterrupted queue control.',
+      'Independent music and video playback running at your display’s maximum refresh rate (120 Hz / 144 Hz+), backed by automatic stream expiration recovery and decoder fallback.',
     highlights: [
-      'Full-bleed album artwork presentation',
-      'Precision playback scrubbing & queue control',
-      'Intended core music player experience',
+      'Automatic 120 Hz / max panel refresh rate locking',
+      'Mid-song stream recovery with automatic client alternation',
+      'Automatic 360p H.264 decoder fallback when needed',
     ],
-    verificationStatus: 'intended_pending_audit',
-    verificationNote: 'Verify player implementation details in the Android app source before launch.',
+    verificationStatus: 'verified',
+    verificationNote:
+      'Verified in PlaybackManager.kt, ChunkedYouTubeDataSource.kt, YouTubeMediaSourceProvider.kt, and DisplayRefreshRateHelper.kt.',
     screenId: 'player',
     accentColor: '#EF4444',
     layoutVariant: 'right-phone',
   },
   {
     id: 'personal-library',
-    eyebrow: '02 · Collection',
+    eyebrow: '02 · Unified Library',
     title: 'Personal Music Library',
     headline: 'EVERY TRACK, INSTANTLY AT HAND.',
     description:
-      'Organize songs, albums, and artists into a unified library built for rapid browsing and effortless discovery across your collection.',
+      'A redesigned Library hub featuring inline scrollable Playlists, Artists, horizontal My Likes with quick Play & Shuffle, Recently Added, Recently Played, and Downloaded Music.',
     highlights: [
-      'Unified track, album & artist browsing',
-      'Fast search and instant filtering',
-      'Clean dark visual hierarchy',
+      'Inline scrolling Playlists & Artists sections',
+      'My Likes, Recently Added, Recently Played & Downloads',
+      'Floating + Add action sheet for instant creation or import',
     ],
-    verificationStatus: 'intended_pending_audit',
-    verificationNote: 'Confirm supported library sources and indexing in the mobile repository.',
+    verificationStatus: 'verified',
+    verificationNote: 'Verified in LibraryScreen.kt.',
     screenId: 'library',
     accentColor: '#38BDF8',
     layoutVariant: 'left-phone',
   },
   {
     id: 'playlist-management',
-    eyebrow: '03 · Curation',
+    eyebrow: '03 · Curation & Discovery',
     title: 'Playlist Management',
     headline: 'SHAPE EVERY MOOD AND SESSION.',
     description:
-      'Create custom playlists, curate track order, and group your favorite listens with fluid touch gestures.',
+      'Create custom playlists, manage your personal mixes directly from the Library overview, and import playlists across nine music platforms.',
     highlights: [
-      'Create, rename & organize playlists',
-      'Track ordering & cover previews',
-      'Built for mobile-first curation',
+      'Create & organize custom playlists inline',
+      'Unified search across songs, albums & playlists',
+      'Browse and playlist metadata caching',
     ],
-    verificationStatus: 'intended_pending_audit',
-    verificationNote: 'Verify playlist persistence and reordering features in the Android app source.',
+    verificationStatus: 'verified',
+    verificationNote: 'Verified in LibraryScreen.kt and native playlist connectors.',
     screenId: 'playlists',
     accentColor: '#F97316',
     layoutVariant: 'dual-angled',
   },
   {
     id: 'spotify-import',
-    eyebrow: '04 · Library Migration',
-    title: 'Spotify Library Import',
+    eyebrow: '04 · Multi-Platform Import',
+    title: 'Spotify & Platform Import',
     headline: 'BRING YOUR EXISTING TASTE WITH YOU.',
     description:
-      'Planned and designed to connect your Spotify account so you can bring your existing playlists and saved tracks into VIBE FLOW.',
+      'Native playlist import from Spotify, Apple Music, YouTube Music, Deezer, SoundCloud, JioSaavn, Gaana, NetEase, and QQ Music—including private Spotify & Apple Music Web Sign-In.',
     highlights: [
-      'Spotify account connection workflow',
-      'Playlist & track import mapping',
-      'Audit implementation status in source before advertising',
+      'Private Web Sign-In for Spotify & Apple Music playlists',
+      '9 supported platform connectors with native URL import',
+      'Feeds directly into playback and offline download queues',
     ],
-    verificationStatus: 'intended_pending_audit',
-    verificationNote: 'Pending source verification: confirm Spotify OAuth and import completeness.',
+    verificationStatus: 'verified',
+    verificationNote:
+      'Verified in WebSignInDialog.kt, SpotifyPlaylistConnector.kt, and AppleMusicConnector.kt.',
     screenId: 'spotify-import',
     accentColor: '#4ADE80',
     layoutVariant: 'split-glow',
@@ -134,32 +131,32 @@ export const APP_FEATURES: AppFeatureItem[] = [
     title: 'Synchronized Lyrics',
     headline: 'EVERY LINE IN TIME WITH THE BEAT.',
     description:
-      'Automatic lyrics lookup powered by LRCLIB, presenting time-synced lines smoothly alongside playback whenever timestamps are available.',
+      'Automatic lyrics matching via LRCLIB supporting word-level Enhanced LRC, line-by-line synced timestamps, and clean plain lyrics fallback with fuzzy title & channel cleaning.',
     highlights: [
-      'Automatic retrieval via LRCLIB',
-      'Time-synced line highlighting when timestamps exist',
-      'Clean fallback to plain lyrics when unsynced',
+      'Word-level Enhanced LRC & line-level synced timestamps',
+      'Smart title cleaning for YouTube tracks & label channels',
+      'Automatic fallback to plain lyrics when unsynced',
     ],
-    verificationStatus: 'intended_pending_audit',
-    verificationNote: 'Confirm LRCLIB client and sync fallback behavior in the Android repository.',
+    verificationStatus: 'verified',
+    verificationNote: 'Verified in LyricsRepositoryImpl.kt, LrclibMatcher.kt, and PlayerViewModel.kt.',
     screenId: 'lyrics',
     accentColor: '#5EEAD4',
     layoutVariant: 'lyrics-focus',
   },
   {
     id: 'offline-listening',
-    eyebrow: '06 · Provider-Dependent Capability',
+    eyebrow: '06 · Downloads & Updates',
     title: 'Offline Listening',
-    headline: 'KEEP LISTENING WHERE SUPPORTED.',
+    headline: 'KEEP YOUR MUSIC READY ANYWHERE.',
     description:
-      'Supports offline playback where permitted by the underlying audio provider, ensuring clear expectations around availability.',
+      'Download tracks into your Downloaded Music collection for offline playback alongside built-in in-app update alerts directly from vibeeflow.netlify.app.',
     highlights: [
-      'Available strictly where supported by audio provider',
-      'No misleading offline guarantees',
-      'Verify exact provider support in mobile source',
+      'Dedicated Downloaded Music section for offline tracks',
+      'Built-in update banner & 15-day grace enforcement',
+      'Automatic manifest polling via AppUpdateManager',
     ],
-    verificationStatus: 'intended_pending_audit',
-    verificationNote: 'Confirm which audio providers allow offline caching in the Android source.',
+    verificationStatus: 'verified',
+    verificationNote: 'Verified in LibraryScreen.kt and AppUpdateManager.kt.',
     screenId: 'offline',
     accentColor: '#A78BFA',
     layoutVariant: 'minimal-card',

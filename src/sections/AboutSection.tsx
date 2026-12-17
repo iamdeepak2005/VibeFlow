@@ -48,16 +48,16 @@ export const AboutSection: React.FC = () => {
 
             <div className="pt-4 grid grid-cols-3 gap-4 border-t border-white/[0.08] max-w-md">
               <div>
-                <p className="font-display text-xl sm:text-2xl font-bold text-white">Android</p>
-                <p className="text-xs text-zinc-500 mt-0.5">Mobile-first build</p>
+                <p className="font-display text-xl sm:text-2xl font-bold text-white">120 Hz+</p>
+                <p className="text-xs text-zinc-500 mt-0.5">Max panel refresh</p>
               </div>
               <div>
                 <p className="font-display text-xl sm:text-2xl font-bold text-white">LRCLIB</p>
-                <p className="text-xs text-zinc-500 mt-0.5">Synced lyrics support</p>
+                <p className="text-xs text-zinc-500 mt-0.5">Enhanced &amp; synced lyrics</p>
               </div>
               <div>
                 <p className="font-display text-xl sm:text-2xl font-bold text-white">Direct</p>
-                <p className="text-xs text-zinc-500 mt-0.5">APK + JSON updates</p>
+                <p className="text-xs text-zinc-500 mt-0.5">In-app JSON updates</p>
               </div>
             </div>
           </motion.div>

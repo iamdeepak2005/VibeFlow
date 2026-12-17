@@ -3,20 +3,40 @@
   "packageName": "com.vibeflow.music",
   "deepLinkScheme": "vibeflow",
   "releaseStatus": "published",
-  "latestVersion": "1.0.0",
-  "versionCode": 1,
+  "latestVersion": "1.1.0",
+  "versionCode": 2,
   "minimumSupportedVersion": "1.0.0",
   "minimumAndroidVersion": "Android 8.0+ (API 26)",
-  "releaseDate": "2026-12-15",
-  "apkUrl": "/downloads/vibe-flow-v1.0.0.apk",
-  "apkFileName": "vibe-flow-v1.0.0.apk",
-  "apkSize": "24.88 MB",
-  "apkSizeBytes": 26084244,
-  "sha256": "b3e1ad01a3692b01840241ca146f5a72f32eb0afb89803c543ddc461da76eb05",
+  "releaseDate": "2026-12-17",
+  "apkUrl": "/downloads/vibe-flow-v1.1.0.apk",
+  "apkFileName": "vibe-flow-v1.1.0.apk",
+  "apkSize": "25.25 MB",
+  "apkSizeBytes": 26475311,
+  "sha256": "05e3f56cf92d655567602595526b594d7a3af3d6e536f3e0d8e0a6a865955b65",
   "mandatoryUpdate": false,
   "releaseNotes": [
-    "Phase 1 initial baseline build (v1.0.0, versionCode 1).",
-    "Supports Android 8.0+ (minSdk 26) with vibeflow:// deep-link integration."
+    "Fixed LRCLIB synced & plain lyrics retrieval with fuzzy matching for YouTube titles, label channels, and duration differences",
+    "Enabled maximum supported display refresh rate (120 Hz / 144 Hz+) across UI scrolling and animations",
+    "Added automatic stream link refresh and client fallback to prevent mid-song playback failures",
+    "Redesigned Library screen with inline Playlists, Artists, My Likes, Recently Added carousels, Downloads, and + Add sheet",
+    "Improved Spotify & Apple Music Web Sign-In for private playlists alongside multi-platform URL import",
+    "Added in-app update banner and 15-day update check against vibeeflow.netlify.app"
   ],
-  "previousVersions": []
+  "previousVersions": [
+    {
+      "version": "1.0.0",
+      "versionCode": 1,
+      "releaseDate": "2026-12-15",
+      "apkUrl": "/downloads/vibe-flow-v1.0.0.apk",
+      "apkFileName": "vibe-flow-v1.0.0.apk",
+      "apkSize": "24.88 MB",
+      "apkSizeBytes": 26084244,
+      "sha256": "b3e1ad01a3692b01840241ca146f5a72f32eb0afb89803c543ddc461da76eb05",
+      "minimumAndroidVersion": "Android 8.0+ (API 26)",
+      "mandatoryUpdate": false,
+      "releaseNotes": [
+        "Initial baseline release (v1.0.0, versionCode 1) with dark music & video player UI, YouTube downloads, and multi-platform playlist import."
+      ]
+    }
+  ]
 }

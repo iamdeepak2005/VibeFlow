@@ -125,19 +125,25 @@ describe('versionService', () => {
     expect(parseInstalledQueryFromSearch('')).toBeNull();
   });
 
-  it('validates live public/app-version.json Phase 1 baseline release', () => {
+  it('validates live public/app-version.json v1.1.0 release and preserved v1.0.0 history', () => {
     const live = liveManifestJson as AppVersionManifest;
     expect(isManifestPublished(live)).toBe(true);
     expect(live.packageName).toBe('com.vibeflow.music');
     expect(live.deepLinkScheme).toBe('vibeflow');
-    expect(live.latestVersion).toBe('1.0.0');
-    expect(live.versionCode).toBe(1);
-    expect(live.apkUrl).toBe('/downloads/vibe-flow-v1.0.0.apk');
-    expect(live.apkSizeBytes).toBe(26084244);
-    expect(live.sha256).toBe('b3e1ad01a3692b01840241ca146f5a72f32eb0afb89803c543ddc461da76eb05');
-    expect(compareVersions(live, { installedVersion: '1.0.0', versionCode: 1 }).status).toBe(
+    expect(live.latestVersion).toBe('1.1.0');
+    expect(live.versionCode).toBe(2);
+    expect(live.apkUrl).toBe('/downloads/vibe-flow-v1.1.0.apk');
+    expect(live.apkSizeBytes).toBe(26475311);
+    expect(live.sha256).toBe('05e3f56cf92d655567602595526b594d7a3af3d6e536f3e0d8e0a6a865955b65');
+    expect(compareVersions(live, { installedVersion: '1.1.0', versionCode: 2 }).status).toBe(
       'up_to_date'
     );
-    expect(getSortedReleases(live)).toHaveLength(1);
+    expect(compareVersions(live, { installedVersion: '1.0.0', versionCode: 1 }).status).toBe(
+      'update_available'
+    );
+    const sorted = getSortedReleases(live);
+    expect(sorted.map((r) => r.version)).toEqual(['1.1.0', '1.0.0']);
+    expect(sorted[0].isCurrent).toBe(true);
+    expect(sorted[1].isCurrent).toBe(false);
   });
 });

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update Sitemap URL once your production custom domain is configured
-# Sitemap: https://YOUR_DOMAIN/sitemap.xml
+Sitemap: https://vibeeflow.netlify.app/sitemap.xml

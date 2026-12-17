@@ -77,9 +77,8 @@ export const FeaturesShowcase: React.FC = () => {
             CRAFTED FOR PURE LISTENING FLOW.
           </h2>
           <p className="text-base sm:text-lg text-zinc-400 max-w-2xl">
-            Every surface is shaped around album artwork, typography, and rapid access to your
-            library. Feature availability flags remain centralized for verification against your
-            Android codebase.
+            Every surface is shaped around album artwork, fluid 120 Hz motion, and rapid access to
+            your library, lyrics, and imported playlists.
           </p>
         </motion.div>
       </div>
